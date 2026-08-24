@@ -61,6 +61,8 @@ func (s *Server) handleTrace(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, ErrorResponse{Ok: false, Error: "integration produced no samples"})
 		return
 	}
+	integrate.ParkTraceSpike(resp.HasSpike)
+	resp.HasSpike = integrate.LiveTraceSpike()
 	writeJSON(w, resp)
 }
 
