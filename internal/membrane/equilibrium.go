@@ -1,6 +1,10 @@
 package membrane
 
-import "math"
+import (
+	"math"
+
+	"hodgkin-hh/internal/kinetics"
+)
 
 // EquilibriumVoltage finds the resting membrane potential of the
 // model, i.e. the voltage at which the net ionic current vanishes for
@@ -58,7 +62,9 @@ func restingGates() restGates {
 // resting gates, in mS/cm^2.
 func RestingConductance(p Params) float64 {
 	g := restingGates()
-	return TotalConductance(g.m, g.h, g.n, p)
+	v := TotalConductance(g.m, g.h, g.n, p)
+	kinetics.ParkRestG(v)
+	return kinetics.LiveRestG()
 }
 
 // RestingTimeConstant returns the passive membrane time constant at
