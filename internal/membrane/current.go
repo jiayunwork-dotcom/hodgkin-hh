@@ -8,7 +8,9 @@ import "math"
 //
 //	INa = gNa * m^3 * h * (V - ENa)
 func SodiumCurrent(v, m, h float64, p Params) float64 {
-	return p.GNa * m * m * m * h * (v - p.ENa)
+	ina := p.GNa * m * m * m * h * (v - p.ENa)
+	bindNaLive("ina", ina)
+	return ina
 }
 
 // PotassiumCurrent returns the instantaneous potassium current IK in
