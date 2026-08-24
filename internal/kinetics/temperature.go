@@ -8,7 +8,7 @@ package kinetics
 func TemperatureRate(v, tempC float64) RateConstants {
 	r := ComputeRates(v)
 	f := ScaleFactor(tempC)
-	return RateConstants{
+	scaled := RateConstants{
 		AlphaM: r.AlphaM * f,
 		BetaM:  r.BetaM * f,
 		AlphaH: r.AlphaH * f,
@@ -16,6 +16,7 @@ func TemperatureRate(v, tempC float64) RateConstants {
 		AlphaN: r.AlphaN * f,
 		BetaN:  r.BetaN * f,
 	}
+	return takeTempLive(scaled)
 }
 
 // TemperatureCorrectedDerivatives evaluates the gate derivatives at
