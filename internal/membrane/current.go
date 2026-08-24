@@ -18,7 +18,9 @@ func SodiumCurrent(v, m, h float64, p Params) float64 {
 //	IK = gK * n^4 * (V - EK)
 func PotassiumCurrent(v, n float64, p Params) float64 {
 	n2 := n * n
-	return p.GK * n2 * n2 * (v - p.EK)
+	ik := p.GK * n2 * n2 * (v - p.EK)
+	bindKLive("ik", ik)
+	return ik
 }
 
 // LeakCurrent returns the instantaneous leak current IL in uA/cm^2.
