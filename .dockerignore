@@ -1,0 +1,15 @@
+.git
+.gitignore
+.DS_Store
+node_modules
+vendor
+out
+dist
+server.log
+access.log
+error.log
+stdout.log
+stderr.log
+runtime.log
+debug.log
+app.log

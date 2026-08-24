@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hodgkin-hh · membrane potential</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Hodgkin&ndash;Huxley membrane potential</h1>
+  <p class="sub">Integrate a squid axon patch under a clamp current and
+  check whether an action potential is emitted.</p>
+
+  <section class="card">
+    <div class="toolbar">
+      <button id="btnExample" type="button">Load example (squid-axon.json)</button>
+      <button id="btnTrace" type="button">Compute trace</button>
+      <button id="btnThreshold" type="button">Find threshold</button>
+    </div>
+    <label for="input">Case JSON</label>
+    <textarea id="input" rows="18" spellcheck="false"></textarea>
+  </section>
+
+  <section class="card">
+    <div id="status" class="status">Load the example, then press Compute trace.</div>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <h2>Result</h2>
+    <div id="verdict" class="verdict"></div>
+    <div id="stats" class="stats"></div>
+    <div id="chart"></div>
+    <div id="gates"></div>
+  </section>
+
+  <footer>
+    Membrane potential line is drawn from the numbers returned by
+    <code>POST /api/trace</code>; no waveform is hard-coded on the page.
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

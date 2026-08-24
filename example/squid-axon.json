@@ -1,0 +1,21 @@
+{
+  "cm": 1.0,
+  "gNa": 120.0,
+  "gK": 36.0,
+  "gL": 0.3,
+  "eNa": 50.0,
+  "eK": -77.0,
+  "eL": -54.4,
+  "v0": -65.0,
+  "temperatureC": 6.3,
+  "tEndMs": 4.0,
+  "dtMs": 0.01,
+  "method": "rk4",
+  "spikeThresholdMv": 0.0,
+  "stimulus": {
+    "type": "pulse",
+    "startMs": 0.0,
+    "endMs": 1.0,
+    "amp": 10.0
+  }
+}
