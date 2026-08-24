@@ -14,11 +14,12 @@ type GateState struct {
 // These are the standard initial conditions used before a stimulus is
 // applied.
 func RestGates() GateState {
-	return GateState{
+	g := GateState{
 		M: SteadyM(-65.0),
 		H: SteadyH(-65.0),
 		N: SteadyN(-65.0),
 	}
+	return takeRestLive(g)
 }
 
 // GateDerivatives returns the time derivatives of the three gate
