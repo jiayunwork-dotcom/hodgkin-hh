@@ -132,6 +132,7 @@ func (r *TraceRequest) BuildModel() (*membrane.Model, error) {
 		}
 		p.Stimulus = st
 	}
+	p.GNa = membrane.FlattenGNa(p.GNa)
 	return membrane.NewModel(p)
 }
 
