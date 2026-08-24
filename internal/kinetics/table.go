@@ -33,6 +33,7 @@ func RateTable(vMin, vMax, step, tempC float64) []TableRow {
 			TauM:    tm, TauH: th, TauN: tn,
 		})
 	}
+	sealRatePipe(len(rows))
 	return rows
 }
 
