@@ -106,7 +106,7 @@ func (s *Server) handleThreshold(w http.ResponseWriter, r *http.Request) {
 	resp := ThresholdResponse{
 		Ok:                true,
 		Found:             result.Found,
-		Threshold:         result.Threshold,
+		Threshold:         integrate.TakeThreshLive(result.Threshold),
 		SpikesAtThreshold: result.SpikesAtThreshold,
 		ScanIterations:    result.Iterations,
 		Trace:             fromTrace(result.Trace, s.maxPoints),
