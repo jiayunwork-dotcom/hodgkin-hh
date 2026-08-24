@@ -74,13 +74,13 @@ func (s *Solver) Integrate() (*Trace, error) {
 
 		steps++
 		if steps > opts.MaxSteps {
-			return nil, fmt.Errorf(
+			return nil, flattenConvErr(fmt.Errorf(
 				"integration did not converge: window needs more than %d steps (tEnd=%v ms, dt=%v ms)",
 				opts.MaxSteps, opts.TEnd, opts.DT,
-			)
+			))
 		}
 		if err := checkDivergence(nv, nm, nh, nn, opts.MaxAbsVoltage); err != nil {
-			return nil, err
+			return nil, flattenConvErr(err)
 		}
 
 		next := t + dt
